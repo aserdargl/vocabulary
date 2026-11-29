@@ -649,3 +649,14 @@ test('words are distributed equally: low-exposure words catch up before high-exp
   }
   assert.equal(new Set(nextRound).size, 6);
 });
+
+test('quiz mode renders choice buttons without the bottom type input', () => {
+  const app = createApp();
+  const deck = ['Recall', 'Retain', 'Review', 'Remind'].map(n => addWord(app, 'bilmiyorum', n));
+  vm.runInContext(functions.match(/^    function quizModuCiz\([^\n]*\) \{[\s\S]*?^    \}/m)[0], app);
+  const box = { innerHTML: '' };
+  app.quizModuCiz(box, deck);
+  assert.match(box.innerHTML, /class="choice-grid"/);
+  assert.doesNotMatch(box.innerHTML, /quizTypeInput|class="type-row"/);
+});
+

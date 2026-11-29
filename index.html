@@ -1689,7 +1689,7 @@
         <button class="side-nav-btn" id="topBtn-cloze" onclick="calismaModuAc('cloze')" title="Fill in the blank in Example Sentences">
           <span class="nav-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h7m6 0h3M4 15h16M4 20h10m-1-10h2"/></svg>Fill in the blank</span>
         </button>
-        <button class="side-nav-btn" id="topBtn-quiz" onclick="calismaModuAc('quiz')" title="Active Recall (Turkish <-> English Quiz & Typing)">
+        <button class="side-nav-btn" id="topBtn-quiz" onclick="calismaModuAc('quiz')" title="Active Recall (Turkish <-> English Quiz)">
           <span class="nav-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Quiz</span>
         </button>
         <button class="side-nav-btn" id="topBtn-confusables" onclick="calismaModuAc('confusables')" title="Confusable / Similar Words Quiz (e.g. Ambiguous vs Ambitious)">
@@ -3288,12 +3288,12 @@
         { kelime: "Mitigate", okunus: "mit-i-geyt (/ˈmɪt.ɪ.ɡeɪt/)", tur: "Verb", seviye: "C1", anlam: "Hafifletmek, azaltmak, yatıştırmak", ornek: "Planting trees helps mitigate the effects of climate change. (Ağaç dikmek iklim değişikliğinin etkilerini hafifletmeye yardımcı olur.)", ipucu: "Kötü bir etkiyi, riski veya zararı azaltmak" },
         { kelime: "Alleviate", okunus: "ı-lii-vi-eyt (/əˈliː.vi.eɪt/)", tur: "Verb", seviye: "C1", anlam: "Hafifletmek, dindirmek (ağrı/acı/sorun)", ornek: "The medicine will alleviate your pain. (İlaç ağrını hafifletecektir.)", ipucu: "Özellikle ağrı, acı veya sıkıntıyı dindirmek" },
         { kelime: "Militate", okunus: "mil-i-teyt (/ˈmɪl.ɪ.teɪt/)", tur: "Verb", seviye: "C2", anlam: "Aleyhine işlemek, engel oluşturmak", ornek: "High costs militate against the project's success. (Yüksek maliyetler projenin başarısının aleyhine işliyor.)", ipucu: "Mitigate ile çok karıştırılır! militate against = bir şeye engel olmak / karşı çalışmak" },
-        { kelime: "Aggravate", okunus: "eg-rı-veyt (/ˈæɡ.rə.veɪt/)", tur: "Verb", seviye: "C1", anlam: "Kötüleştirmek, ağırlaştırmak (zıttı)", ornek: "Scratching the rash will only aggravate it. (Kızarıklığı kaşımak durumu sadece daha da kötüleştirir.)", ipucu: "Mitigate/Alleviate'in tam zıttı: sorunu ağırlaştırmak" }
+        { kelime: "Aggravate", okunus: "eg-rı-veyt (/ˈæɡ.rə.veɪt/)", tur: "Verb", seviye: "C1", anlam: "Kötüleştirmek, ağırlaştırmak, kızdırmak", ornek: "Scratching the rash will only aggravate it. (Kızarıklığı kaşımak durumu sadece daha da kötüleştirir.)", ipucu: "Mitigate/Alleviate'in tam zıttı: sorunu ağırlaştırmak" }
       ],
       [
         { kelime: "Ephemeral", okunus: "i-fem-ı-rıl (/ɪˈfem.ər.əl/)", tur: "Adjective", seviye: "C2", anlam: "Kısa ömürlü, geçici, fani", ornek: "Fame in the digital age is often ephemeral. (Dijital çağda şöhret çoğu zaman kısa ömürlüdür.)", ipucu: "Çok kısa süren, gelip geçici (kelebek ömrü gibi)" },
         { kelime: "Ethereal", okunus: "i-thi-ri-ıl (/ɪˈθɪə.ri.əl/)", tur: "Adjective", seviye: "C2", anlam: "Uhrevi, narin, göksel, büyüleyici hafiflikte", ornek: "The valley glowed with an ethereal morning mist. (Vadi büyüleyici/uhrevi bir sabah sisiyle parlıyordu.)", ipucu: "Bu dünyaya ait değilmiş gibi zarif ve hafif" },
-        { kelime: "Perpetual", okunus: "pır-peç-u-ıl (/pəˈpetʃ.u.əl/)", tur: "Adjective", seviye: "C1", anlam: "Sürekli, daimi, kesintisiz (zıttı)", ornek: "They lived in perpetual fear of losing their jobs. (İşlerini kaybetme korkusuyla sürekli yaşadılar.)", ipucu: "Ephemeral'ın zıttı: hiç bitmeyen, daimi" }
+        { kelime: "Perpetual", okunus: "pır-peç-u-ıl (/pəˈpetʃ.u.əl/)", tur: "Adjective", seviye: "C1", anlam: "Sürekli, daimi, kesintisiz", ornek: "They lived in perpetual fear of losing their jobs. (İşlerini kaybetme korkusuyla sürekli yaşadılar.)", ipucu: "Ephemeral'ın zıttı: hiç bitmeyen, daimi" }
       ],
       [
         { kelime: "Diligent", okunus: "dil-i-cınt (/ˈdɪl.ɪ.dʒənt/)", tur: "Adjective", seviye: "B2", anlam: "Çalışkan, gayretli, özenli", ornek: "She is a diligent worker who always meets deadlines. (Her zaman teslim tarihlerine uyan çalışkan bir çalışandır.)", ipucu: "İşine özen gösteren, gayretli ve çalışkan" },
@@ -4110,17 +4110,13 @@
               '<span class="fc-type-badge">' + escHtml(turTemizle(card.tur)) + '</span>' +
               (enTr ? '<button class="btn" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">🔊 Listen</button>' : '') +
             '</div>' +
-            '<span style="font-size:11px;color:#64748b;font-weight:600;">' + (enTr ? 'Select or type the Turkish meaning' : 'Find or type the English word') + '</span>' +
+            '<span style="font-size:11px;color:#64748b;font-weight:600;">' + (enTr ? 'Select the Turkish meaning' : 'Find the English word') + '</span>' +
           '</div>' +
           '<div class="study-question">' +
             '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:#64748b;margin-bottom:6px;font-weight:700;">' + (enTr ? 'English Word' : 'Turkish Meaning') + '</div>' +
             '<div class="study-prompt" style="font-size:calc(var(--fs) + 11px);font-weight:800;color:' + (enTr ? '#0f172a' : '#135c37') + ';">' + escHtml(enTr ? card.kelime : card.anlam) + '</div>' +
           '</div>' +
           '<div class="choice-grid">' + btnHtml.join("") + '</div>' +
-          '<div class="type-row">' +
-            '<input type="text" id="quizTypeInput" class="type-inp" placeholder="' + (enTr ? 'Or type the Turkish meaning from memory...' : 'Or type the English word from memory...') + '" onkeydown="if(event.key===\'Enter\') quizYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
-            '<button class="fc-btn fc-btn-known" onclick="quizYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">Check ↵</button>' +
-          '</div>' +
           '<div id="quizFeedbackBox" style="display:none;margin-top:12px;border:2px solid #22c55e;background:#f0fdf4;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
           '<div id="quizTwinCompareArea" style="display:none;"></div>' +
         '</div>' +
