@@ -660,3 +660,26 @@ test('quiz mode renders choice buttons without the bottom type input', () => {
   assert.doesNotMatch(box.innerHTML, /quizTypeInput|class="type-row"/);
 });
 
+test('every bundled word, phrasal verb, and confusable entry has at least 3 distinct Turkish meanings', () => {
+  const path = require('path');
+  const libSandbox = {};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'library-data.js'), 'utf8'), libSandbox);
+  const countDistinct = anlam => new Set(
+    String(anlam || '').split(/[,;]/).map(s => s.trim().toLocaleLowerCase('tr-TR')).filter(Boolean)
+  ).size;
+
+  for (const item of libSandbox.WORD_LIBRARY) {
+    assert.ok(countDistinct(item.anlam) >= 3, `WORD_LIBRARY "${item.kelime}" has fewer than 3 meanings: ${item.anlam}`);
+  }
+  for (const item of libSandbox.PHRASAL_VERBS_LIST) {
+    assert.ok(countDistinct(item.anlam) >= 3, `PHRASAL_VERBS_LIST "${item.kelime}" has fewer than 3 meanings: ${item.anlam}`);
+  }
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  for (const line of html.split('\n')) {
+    const m = line.match(/anlam\s*:\s*"([^"]+)"/);
+    if (!m) continue;
+    const k = line.match(/kelime\s*:\s*"([^"]+)"/);
+    assert.ok(countDistinct(m[1]) >= 3, `index.html "${k ? k[1] : '?'}" has fewer than 3 meanings: ${m[1]}`);
+  }
+});
+
