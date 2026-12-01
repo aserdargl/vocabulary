@@ -5013,6 +5013,44 @@
         .catch(function() { return ""; });
     }
 
+    function cokluAnlamEkle(hedefListe, gorulen, aday, kaynakEn) {
+      if (!aday) return;
+      var enKucuk = (kaynakEn || "").toLowerCase().trim();
+      String(aday).split(/[,;\/]+/).forEach(function(parca) {
+        var temiz = parca.replace(/[.!?]+$/g, "").trim();
+        if (!temiz || temiz.length < 2 || temiz.length > 48) return;
+        if (temiz.split(/\s+/).length > 5) return;
+        var norm = temiz.toLocaleLowerCase("tr-TR");
+        if (norm === enKucuk || gorulen[norm]) return;
+        gorulen[norm] = true;
+        hedefListe.push(temiz);
+      });
+    }
+
+    function cokluAnlamCevirEnTr(kelime) {
+      if (!kelime) return Promise.resolve([]);
+      var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(kelime) + "&langpair=en|tr";
+      return fetch(url)
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          var liste = [];
+          var gorulen = {};
+          if (d && d.responseData && d.responseData.translatedText) {
+            cokluAnlamEkle(liste, gorulen, d.responseData.translatedText, kelime);
+          }
+          if (d && Array.isArray(d.matches)) {
+            for (var i = 0; i < d.matches.length && liste.length < 4; i++) {
+              var m = d.matches[i];
+              if (!m || !m.translation) continue;
+              if (Number(m.match) && Number(m.match) < 0.7) continue;
+              cokluAnlamEkle(liste, gorulen, m.translation, kelime);
+            }
+          }
+          return liste;
+        })
+        .catch(function() { return []; });
+    }
+
     function kelimeBilgileriniZenginlestir(kelime, seviye) {
       var temiz = (kelime || "").toString().trim();
       var k = temiz.toLowerCase();
@@ -5022,6 +5060,15 @@
       if (PHRASAL) {
         var phrase = PHRASAL_VERBS_LIST.find(function(item) { return item.kelime.toLowerCase() === k; });
         if (phrase) return Promise.resolve(Object.assign({}, phrase, { tarih: today, durum: "bilmiyorum" }));
+      } else if (typeof WORD_LIBRARY !== "undefined" && Array.isArray(WORD_LIBRARY)) {
+        var bundled = WORD_LIBRARY.find(function(item) { return item && (item.kelime || "").toLowerCase() === k; });
+        if (bundled && bundled.anlam) {
+          return Promise.resolve(Object.assign({}, bundled, {
+            tarih: today,
+            seviye: bazSeviye || bundled.seviye || "B2",
+            durum: "bilmiyorum"
+          }));
+        }
       }
 
       // 1. Önce yerleşik akademik sözlükte varsa doğrudan al
@@ -5039,21 +5086,24 @@
         });
       }
 
-      // 2. Dictionary API (okunuş, tür, İngilizce örnek/tanım) + MyMemory (Türkçe anlam) paralel çek
+      // 2. Dictionary API (okunuş, tür, İngilizce örnek/tanım, eş anlamlılar) + MyMemory (çoklu Türkçe anlam) paralel çek
       var dictPromise = fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(k))
         .then(function(r) { return r.ok ? r.json() : null; })
         .catch(function() { return null; });
 
-      var trWordPromise = metinCevirEnTr(temiz);
+      var trWordPromise = cokluAnlamCevirEnTr(temiz);
 
       return Promise.all([dictPromise, trWordPromise]).then(function(results) {
         var dictData = results[0];
-        var trAnlam = (results[1] || "").trim();
+        var trAnlamlar = Array.isArray(results[1]) ? results[1].slice() : [];
 
         var okunus = "";
         var tur = "Noun";
         var ornekEn = "";
         var tanimEn = "";
+        var synList = [];
+        var synSeen = {};
+        synSeen[k] = true;
 
         if (Array.isArray(dictData) && dictData.length > 0) {
           var entry = dictData[0];
@@ -5071,16 +5121,27 @@
             tur = turAdiFormatla(entry.meanings[0].partOfSpeech);
             for (var mi = 0; mi < entry.meanings.length; mi++) {
               var mObj = entry.meanings[mi];
+              var mSyns = (mObj && Array.isArray(mObj.synonyms)) ? mObj.synonyms : [];
+              for (var si = 0; si < mSyns.length && synList.length < 4; si++) {
+                var sWord = String(mSyns[si] || "").trim();
+                var sKey = sWord.toLowerCase();
+                if (sWord && !synSeen[sKey]) { synSeen[sKey] = true; synList.push(sWord); }
+              }
               var defs = (mObj && Array.isArray(mObj.definitions)) ? mObj.definitions : [];
               for (var di = 0; di < defs.length; di++) {
                 if (!tanimEn && defs[di].definition) tanimEn = defs[di].definition;
+                if (Array.isArray(defs[di].synonyms)) {
+                  for (var dsi = 0; dsi < defs[di].synonyms.length && synList.length < 4; dsi++) {
+                    var dsWord = String(defs[di].synonyms[dsi] || "").trim();
+                    var dsKey = dsWord.toLowerCase();
+                    if (dsWord && !synSeen[dsKey]) { synSeen[dsKey] = true; synList.push(dsWord); }
+                  }
+                }
                 if (!ornekEn && defs[di].example) {
                   ornekEn = defs[di].example;
                   tur = turAdiFormatla(mObj.partOfSpeech || tur);
-                  break;
                 }
               }
-              if (ornekEn) break;
             }
           }
         }
@@ -5097,12 +5158,23 @@
           }
         }
 
-        return metinCevirEnTr(ornekEn).then(function(ornekTr) {
+        var extraSynPromises = trAnlamlar.length < 3
+          ? synList.slice(0, 4).map(function(s) { return metinCevirEnTr(s); })
+          : [];
+
+        return Promise.all([metinCevirEnTr(ornekEn)].concat(extraSynPromises)).then(function(trResults) {
+          var ornekTr = trResults[0];
+          var gorulen = {};
+          var birlesikAnlamlar = [];
+          trAnlamlar.forEach(function(a) { cokluAnlamEkle(birlesikAnlamlar, gorulen, a, temiz); });
+          for (var ei = 1; ei < trResults.length && birlesikAnlamlar.length < 3; ei++) {
+            cokluAnlamEkle(birlesikAnlamlar, gorulen, trResults[ei], synList[ei - 1]);
+          }
           var tamOrnek = ornekEn;
           if (ornekTr && ornekTr.toLowerCase() !== ornekEn.toLowerCase()) {
             tamOrnek = ornekEn + " (" + ornekTr + ")";
           }
-          var sonAnlam = trAnlam;
+          var sonAnlam = birlesikAnlamlar.slice(0, 4).join(", ");
           if (!sonAnlam || sonAnlam.toLowerCase() === k) {
             sonAnlam = tanimEn || temiz;
           }
@@ -5517,14 +5589,34 @@
       } catch (e) { return fallback; }
     }
 
+    function anlamSayisi(anlam) {
+      var parcalar = String(anlam || "").split(/[,;]/).map(function(s) {
+        return s.trim().toLocaleLowerCase("tr-TR");
+      }).filter(Boolean);
+      return new Set(parcalar).size;
+    }
+
     function mergeLibrary(preferred, extra) {
-      var seen = new Set();
-      return preferred.concat(extra).filter(function(item) {
+      var byKey = new Map();
+      var list = [];
+      preferred.concat(extra).forEach(function(item) {
         var key = item && (item.kelime || "").trim().toLowerCase();
-        if (!key || seen.has(key)) return false;
-        seen.add(key);
-        return true;
+        if (!key) return;
+        if (!byKey.has(key)) {
+          var copy = Object.assign({}, item);
+          byKey.set(key, copy);
+          list.push(copy);
+        } else {
+          var existing = byKey.get(key);
+          if (item.anlam && anlamSayisi(item.anlam) > anlamSayisi(existing.anlam)) {
+            existing.anlam = item.anlam;
+          }
+          if (!existing.ornek && item.ornek) existing.ornek = item.ornek;
+          if (!existing.okunus && item.okunus) existing.okunus = item.okunus;
+          if (!existing.tur && item.tur) existing.tur = item.tur;
+        }
       });
+      return list;
     }
 
     function loadLocalLibrary() {

@@ -683,3 +683,26 @@ test('every bundled word, phrasal verb, and confusable entry has at least 3 dist
   }
 });
 
+test('stale cached meanings in localStorage upgrade to bundled 3+ meanings and render in quiz choices', () => {
+  const app = createApp();
+  app.WORD_LIBRARY = [
+    { kelime: 'Admit', seviye: 'B1', tur: 'Verb', anlam: 'Kabul etmek, itiraf etmek, içeri almak' },
+    { kelime: 'Defend', seviye: 'B1', tur: 'Verb', anlam: 'Savunmak, korumak, müdafaa etmek' },
+    { kelime: 'Forbid', seviye: 'B1', tur: 'Verb', anlam: 'Yasaklamak, men etmek, izin vermemek' },
+    { kelime: 'Forgive', seviye: 'B1', tur: 'Verb', anlam: 'Affetmek, bağışlamak, hoş görmek' }
+  ];
+  app.localStorage.setItem('kelime_son_sheet_words_v1', JSON.stringify([
+    { row: 2, kelime: 'Admit', anlam: 'Kabul etmek' },
+    { row: 3, kelime: 'Defend', anlam: 'Savunmak, korumak' }
+  ]));
+  app.loadLocalLibrary();
+  assert.equal(app.TUM_KELIMELER[0].anlam, 'Kabul etmek, itiraf etmek, içeri almak');
+  assert.equal(app.TUM_KELIMELER[1].anlam, 'Savunmak, korumak, müdafaa etmek');
+
+  app.window.QUIZ_YON = 'en-tr';
+  const box = { innerHTML: '' };
+  app.quizModuCiz(box, app.TUM_KELIMELER);
+  assert.match(box.innerHTML, /Kabul etmek, itiraf etmek, içeri almak/);
+  assert.match(box.innerHTML, /Savunmak, korumak, müdafaa etmek/);
+});
+
