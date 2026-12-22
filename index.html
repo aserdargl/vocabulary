@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vocabulary</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23237957'/%3E%3Cpath d='M8 22.5A2.5 2.5 0 0 1 10.5 20H24M10.5 7H24v18H10.5A2.5 2.5 0 0 1 8 22.5v-13A2.5 2.5 0 0 1 10.5 7Z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 11.5h8M12 15.5h6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     :root { --fs: 13px; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1605,13 +1606,947 @@
     #statsTools > .overview-grid { margin-bottom:10px; }
     #statsTools .overview-card { min-height:0; }
     #resultCount { white-space:nowrap; }
-    .sidebar-section-switch { display:flex; gap:4px; padding:3px; margin:0 0 10px; background:#0f2e24; border:1px solid #2b5545; border-radius:8px; }
-    .sidebar-switch-btn { flex:1; border:0; background:transparent; color:#a8c2b1; font-size:10.5px; font-weight:700; letter-spacing:1.2px; padding:7px 8px; border-radius:6px; cursor:pointer; transition:background .15s, color .15s; text-align:center; }
+    .sidebar-section-switch { display:grid; grid-template-columns:auto 1fr; gap:4px; padding:3px; margin:0 0 10px; background:#0f2e24; border:1px solid #2b5545; border-radius:8px; }
+    .sidebar-switch-btn { border:0; background:transparent; color:#a8c2b1; font-size:10px; font-weight:700; letter-spacing:0.7px; padding:7px 9px; border-radius:6px; cursor:pointer; transition:background .15s, color .15s; text-align:center; white-space:nowrap; line-height:1.2; }
     .sidebar-switch-btn:hover { color:#ffffff; background:#1f4a3b; }
     .sidebar-switch-btn.active { background:#e6efdd; color:#173f32; }
     .sidebar-menu-group { display:flex; flex-direction:column; gap:5px; }
     .sidebar-group-title.practice-title { margin-top:22px !important; }
     @media(max-height:850px) { .sidebar-menu-group { gap:3px; } .sidebar-group-title.practice-title { margin-top:16px !important; } }
+
+    /* =========================================================================
+       Unified Button Alignment, Spacing & Control Hierarchy Polish
+       ========================================================================= */
+    /* Header action icon buttons (settings + mobile menu) share matched chrome */
+    .icon-button,
+    .mobile-menu-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: #4f6256;
+      display: inline-grid;
+      place-items: center;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .mobile-menu-btn { display: none; }
+    .icon-button:hover,
+    .mobile-menu-btn:hover,
+    .settings-menu[open] > .icon-button {
+      background: var(--accent-soft);
+      border-color: #a8b8aa;
+      color: var(--ink);
+    }
+    @media (max-width: 820px) {
+      .mobile-menu-btn { display: inline-grid; }
+    }
+
+    /* Sidebar badges: tidy tabular alignment */
+    .left-sidebar .side-nav-badge {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+      min-width: 26px;
+    }
+
+    /* Settings popover: structured rows & consistent heights */
+    .settings-panel {
+      width: 280px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .settings-panel > strong {
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .settings-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 12px;
+    }
+    .settings-label {
+      font-size: 11px;
+      font-weight: 650;
+      color: #4f6256;
+      letter-spacing: 0.2px;
+    }
+    .settings-help {
+      margin: 2px 0 0 !important;
+      font-size: 11px !important;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .settings-panel .spk-toggle {
+      width: 100%;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      justify-content: flex-start;
+      gap: 8px;
+      box-shadow: none;
+    }
+    .settings-panel .spk-toggle:hover { transform: none; }
+    .settings-panel .spk-toggle.on {
+      background: #edf5ef;
+      border-color: #9dc5a8;
+      color: #195e43;
+    }
+    .settings-panel .spk-toggle.off {
+      background: #f6f7f4;
+      border-color: #dfe5de;
+      color: #5c6b5f;
+      opacity: 1;
+    }
+    .settings-goal-ctrl {
+      width: 100%;
+      height: 34px;
+      padding: 0 8px;
+      gap: 6px;
+      background: #f4f9f5;
+      border: 1px solid #b8d6c1;
+      border-radius: 7px;
+      box-shadow: none;
+      justify-content: space-between;
+    }
+    .settings-goal-label {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: #1e523a;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .settings-goal-inputs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .settings-goal-inputs input[type="number"] {
+      width: 48px;
+      height: 24px;
+      border: 1px solid #a8ccb3;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 650;
+      color: #173f32;
+      background: #ffffff;
+      outline: none;
+    }
+    .settings-goal-inputs select {
+      height: 24px;
+      border: 1px solid #a8ccb3;
+      border-radius: 5px;
+      padding: 0 4px;
+      background: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #173f32;
+      cursor: pointer;
+      outline: none;
+    }
+    .settings-font-ctrl {
+      width: 100%;
+      height: 34px;
+      border: 1px solid #dfe5de;
+      border-radius: 7px;
+      box-shadow: none;
+      justify-content: space-between;
+    }
+    .settings-font-ctrl .font-btn {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .settings-font-ctrl .font-val {
+      min-width: 56px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #3f5246;
+      border-color: #e6eae5;
+    }
+    .settings-panel hr {
+      margin: 14px 0 12px;
+    }
+    .settings-reset-btn {
+      width: 100%;
+      height: 34px;
+      background: #fff7ed;
+      border-color: #f3c69f;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .settings-reset-btn:hover {
+      background: #ffedd5;
+      border-color: #ea9a5c;
+      color: #7c2d12;
+    }
+
+    /* Page heading action buttons: consistent height & icon alignment */
+    .page-heading {
+      min-height: 36px;
+      align-items: center;
+    }
+    .page-heading-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    #addWordToggleBtn,
+    .library-layout .library-tool-toggle {
+      height: 34px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 600;
+      gap: 6px;
+      border-radius: 7px;
+    }
+    #addWordToggleBtn .icon,
+    .library-layout .library-tool-toggle .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Library toolbar: uniform 34px control height & clean alignment */
+    .library-layout .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 0 10px;
+      flex-wrap: wrap;
+    }
+    .library-layout .search-field {
+      height: 34px;
+      padding: 0 10px;
+      background: #ffffff;
+      border-color: #dce3d9;
+      flex: 1 1 240px;
+      max-width: 480px;
+    }
+    .library-layout #searchInput {
+      height: 30px;
+      font-size: 12px;
+    }
+    .library-layout .filter-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .library-layout #levelFilter {
+      height: 34px;
+      min-width: 112px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-color: #dce3d9;
+      background: #ffffff;
+    }
+    .library-layout #clearFiltersBtn {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+    .library-layout #resultCount {
+      margin-left: auto;
+      height: 26px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #536654;
+      background: #eef2ec;
+      border: 1px solid #e0e6dd;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Add word bar: consistent 34px controls & paired Save/Close buttons */
+    .library-layout .add-bar {
+      padding: 10px 12px;
+      gap: 8px;
+      border-radius: 8px;
+    }
+    .add-bar .inp,
+    .add-bar .btn {
+      height: 34px;
+      font-size: 12px;
+    }
+    .add-bar #inSeviye { width: 74px; }
+    .add-bar #inTur { width: 122px; }
+    .add-bar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .add-bar-actions .btn {
+      min-width: 68px;
+    }
+
+    /* Word Pool tools: single-row aligned bar + non-jumping Random transfer popover */
+    .library-tools .stats-kpi-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .library-tools .stats-kpis {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .library-tools .stats-kpi {
+      height: 28px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid #dce3d9;
+      background: #f6f8f4;
+      color: #2c4033;
+      font-variant-numeric: tabular-nums;
+    }
+    .library-tools .stats-kpi.wait {
+      background: #fdf6e7;
+      border-color: #ebd39f;
+      color: #855c18;
+    }
+    .library-tools .stats-kpi.ok {
+      background: #edf5ef;
+      border-color: #b7d7c0;
+      color: #1e5d3e;
+    }
+    .library-tools .stats-kpi.err {
+      background: #fef2f2;
+      border-color: #f4c2c2;
+      color: #a62b2b;
+    }
+    .library-tools .pool-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pool-random-menu {
+      position: relative;
+    }
+    .pool-random-menu > summary {
+      list-style: none;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pool-random-menu > summary::-webkit-details-marker { display: none; }
+    .pool-random-menu[open] > summary {
+      background: var(--accent-soft);
+      border-color: #9dc5a8;
+      color: #195e43;
+    }
+    .pool-random-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 35;
+      background: #ffffff;
+      border: 1px solid #d5dfd2;
+      border-radius: 9px;
+      box-shadow: 0 10px 26px rgba(23, 63, 50, 0.14);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .pool-random-popover label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4f6256;
+    }
+    .pool-random-popover #havuzRandomCount {
+      width: 56px;
+      height: 30px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .pool-random-popover .btn {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+    #havuzSelectedTransferBtn {
+      height: 32px;
+      padding: 0 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    #havuzSelectedTransferBtn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    #sheetHavuzView .pool-words .btn {
+      height: 26px;
+      min-height: 26px;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    #sheetHavuzView .havuz-badge-wait {
+      background: #fcf4e7;
+      color: #8c692e;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    #sheetHavuzView .havuz-badge-done {
+      background: #edf4e8;
+      color: #2f6b43;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    /* Statistics overview cards: aligned baseline across all 4 cards */
+    #statsTools .overview-grid {
+      align-items: stretch;
+    }
+    #statsTools .overview-card {
+      min-height: 68px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: 1fr auto;
+      align-items: center;
+      gap: 6px 10px;
+      border-radius: 8px;
+    }
+    #statsTools .overview-card .card-top {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #4a5c49;
+    }
+    #statsTools .overview-card > strong {
+      grid-column: 2;
+      grid-row: 1;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      color: #1a3326;
+      font-variant-numeric: tabular-nums;
+    }
+    #statsTools .progress-card strong > span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a6252;
+    }
+    #statsTools .mastery-track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      height: 4px;
+      margin: 0;
+    }
+    /* Keep statistics table fitting cleanly at desktop width */
+    #statsView.library-grid table.sheet-table {
+      min-width: calc(var(--fs) * 66);
+    }
+    #statsView.library-grid table.sheet-table th:nth-child(1) { width: 34px; }
+    #statsView.library-grid table.sheet-table th:nth-child(2) { width: 46px; }
+    #statsView.library-grid table.sheet-table th:nth-child(3) { width: calc(var(--fs) * 8); }
+    #statsView.library-grid table.sheet-table th:nth-child(4) { width: calc(var(--fs) * 11); }
+    #statsView.library-grid table.sheet-table th:nth-child(n+5):nth-child(-n+8) { width: 64px; }
+    #statsView.library-grid table.sheet-table th:nth-child(9) { width: calc(var(--fs) * 7.5); }
+    #statsView.library-grid table.sheet-table th:nth-child(10) { width: calc(var(--fs) * 8.5); }
+
+    /* =========================================================================
+       Study Modes: Orderly Controls, Consistent Placement & Clear Hierarchy
+       ========================================================================= */
+    #flashcardView .fc-wrap {
+      padding: 14px 16px 18px;
+    }
+    #flashcardView .fc-top {
+      min-height: 36px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f6f8f4;
+      border: 1px solid #e2e8de;
+      font-size: 12px;
+    }
+    #flashcardView .fc-top b {
+      font-weight: 650 !important;
+      font-variant-numeric: tabular-nums;
+    }
+    #flashcardView .fc-progress-track {
+      height: 4px;
+      margin-bottom: 12px;
+      background: #e5ebe2;
+    }
+    #flashcardView .study-box {
+      padding: 16px 18px;
+      border-radius: 9px;
+      border: 1px solid #dce5d9;
+      background: #ffffff;
+    }
+    #flashcardView .fc-badges {
+      min-height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    #flashcardView .fc-badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #flashcardView .fc-badges-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    #flashcardView .fc-mode-subtitle {
+      font-size: 11px;
+      color: #607062 !important;
+    }
+    #flashcardView .fc-lvl-badge,
+    #flashcardView .fc-type-badge {
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 600 !important;
+      border-radius: 5px;
+    }
+    #flashcardView .fc-lvl-badge {
+      background: #e5efe1 !important;
+      border: 1px solid #c5d9bd;
+      color: #1f4d34 !important;
+    }
+    #flashcardView .fc-type-badge {
+      background: #f4f6f3;
+      border: 1px solid #dde3da;
+      color: #465848 !important;
+    }
+    #flashcardView .fc-listen-btn {
+      height: 28px;
+      min-height: 28px;
+      padding: 0 10px;
+      font-size: 11.5px;
+      font-weight: 600 !important;
+      border: 1px solid #d5dfd2;
+      background: #f7faf6;
+      color: #224a35 !important;
+      border-radius: 6px;
+      gap: 5px;
+    }
+    #flashcardView .fc-listen-btn:hover {
+      background: #eaf3ea;
+      border-color: #9ec0a6;
+    }
+    #flashcardView .fc-listen-btn .icon,
+    #flashcardView .listen-play-button .icon {
+      width: 14px;
+      height: 14px;
+    }
+    #flashcardView .fc-face {
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid #d4e0ce;
+    }
+    #flashcardView .fc-word {
+      font-weight: 650 !important;
+      color: #1c3d2d !important;
+    }
+    #flashcardView .fc-meaning {
+      font-weight: 600 !important;
+      color: #1f5c3e !important;
+    }
+    #flashcardView .study-prompt {
+      font-weight: 650 !important;
+      color: #1a3326 !important;
+    }
+    #flashcardView .choice-grid {
+      gap: 8px;
+      margin-top: 12px;
+    }
+    #flashcardView .choice-btn {
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid #d9e2d5;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.35;
+      transition: background .12s, border-color .12s;
+    }
+    #flashcardView .choice-btn:hover {
+      background: #f3f8f2;
+      border-color: #82b393;
+    }
+    #flashcardView .choice-num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #f0f4ee;
+      border: 1px solid #dce5d8;
+      color: #4d6250 !important;
+      font-size: 11px;
+      font-weight: 650 !important;
+      display: inline-grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+    #flashcardView .choice-btn.correct .choice-num {
+      background: #bbf7d0;
+      border-color: #86efac;
+      color: #14532d !important;
+    }
+    #flashcardView .choice-btn.wrong .choice-num {
+      background: #fecaca;
+      border-color: #fca5a5;
+      color: #7f1d1d !important;
+    }
+
+    /* Full-width aligned type-row matching choice-grid edges */
+    #flashcardView .type-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      width: 100%;
+    }
+    #flashcardView .type-inp {
+      flex: 1 1 auto;
+      max-width: none;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #cfd9cc;
+      border-radius: 7px;
+      background: #fafcf9;
+    }
+    #flashcardView .type-inp:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+    }
+    #flashcardView .type-row .fc-btn {
+      height: 36px;
+      padding: 0 14px;
+      flex-shrink: 0;
+    }
+
+    /* Prominent primary Play Audio button in Listening mode */
+    #flashcardView .fc-btn-primary,
+    #flashcardView .listen-play-button {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff !important;
+      font-weight: 600 !important;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      gap: 7px;
+    }
+    #flashcardView .fc-btn-primary:hover,
+    #flashcardView .listen-play-button:hover {
+      background: #195e43 !important;
+      border-color: #195e43 !important;
+    }
+    #flashcardView .fc-btn-primary *,
+    #flashcardView .listen-play-button * {
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+    #flashcardView .fc-btn-primary svg,
+    #flashcardView .listen-play-button svg {
+      color: #ffffff !important;
+      stroke: #ffffff !important;
+    }
+
+    /* Study bottom controls: uniform height, clear left / center / right order */
+    #flashcardView .fc-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 2px;
+      flex-wrap: wrap;
+    }
+    #flashcardView .fc-action-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    #flashcardView .fc-controls .fc-btn {
+      height: 34px;
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600 !important;
+      border: 1px solid #d7e0d4;
+      background: #ffffff;
+      color: #243b33 !important;
+      transition: background .14s, border-color .14s, color .14s;
+    }
+    #flashcardView .fc-controls .fc-btn:hover {
+      background: #f2f6f0;
+      border-color: #a6baa8;
+    }
+    #flashcardView .fc-controls .fc-btn.fc-btn-nav {
+      min-width: 96px;
+    }
+    #flashcardView .fc-controls .fc-btn.fc-btn-dir {
+      min-width: 88px;
+      background: #f4f7f2 !important;
+      border-color: #cfdacc !important;
+      color: #234b36 !important;
+    }
+    #flashcardView .fc-controls .fc-btn.fc-btn-dir:hover {
+      background: #e8f0e5 !important;
+      border-color: #9bb8a0 !important;
+    }
+    #flashcardView .fc-controls .fc-btn.fc-btn-danger {
+      background: #fef2f2 !important;
+      border-color: #f3c1c1 !important;
+      color: #9f2727 !important;
+    }
+    #flashcardView .fc-controls .fc-btn.fc-btn-danger:hover {
+      background: #fee2e2 !important;
+      border-color: #e49b9b !important;
+    }
+    #flashcardView .fc-controls .fc-btn.fc-btn-soft {
+      background: #edf5ef !important;
+      border-color: #b4d5be !important;
+      color: #1d5b3d !important;
+    }
+    #flashcardView .fc-controls .fc-btn.fc-btn-soft:hover {
+      background: #dfeee3 !important;
+      border-color: #8fc09e !important;
+    }
+    #flashcardView .fc-btn-known,
+    #flashcardView .fc-controls .fc-btn.fc-btn-known {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+    #flashcardView .fc-btn-known *,
+    #flashcardView .fc-controls .fc-btn.fc-btn-known * {
+      color: #ffffff !important;
+      font-weight: 600 !important;
+    }
+    #flashcardView .fc-btn-known:hover,
+    #flashcardView .fc-controls .fc-btn.fc-btn-known:hover {
+      background: #195e43 !important;
+      border-color: #195e43 !important;
+    }
+
+    /* Confusables cluster banner & semantic pill buttons */
+    #flashcardView .twin-cluster-banner {
+      margin-top: 4px;
+      margin-bottom: 6px;
+      padding: 8px 10px;
+      background: #fdf8f2;
+      border: 1px solid #efd3b5;
+      border-left: 3px solid #d97706;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #flashcardView .twin-cluster-label {
+      font-size: 11.5px;
+      font-weight: 600 !important;
+      color: #8a4b12 !important;
+    }
+    #flashcardView .twin-pill {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid #e7c097;
+      background: #ffffff;
+      color: #7c3b0e !important;
+      font-size: 11.5px;
+      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    #flashcardView .twin-pill:hover {
+      background: #fff3e5;
+      border-color: #d97706;
+      transform: none;
+    }
+    #flashcardView .twin-pill .icon {
+      width: 12px;
+      height: 12px;
+      color: #b45309 !important;
+      stroke: #b45309 !important;
+    }
+
+    /* Word match semantic buttons */
+    #flashcardView .match-item {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid #d9e2d5;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #243b33 !important;
+      font-size: var(--fs);
+      text-align: left;
+      cursor: pointer;
+    }
+    #flashcardView .match-item:hover {
+      background: #f3f8f2;
+      border-color: #82b393;
+    }
+    #flashcardView .match-item.selected {
+      background: #e6f3ea;
+      border: 1.5px solid var(--accent);
+      color: #164b33 !important;
+    }
+    #flashcardView .match-item.matched {
+      background: #f0f6f1;
+      border-color: #c5dccb;
+      color: #557660 !important;
+      opacity: 0.72;
+    }
+    .match-complete-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #edf5ef;
+      border: 1px solid #b7d7c0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile responsive polish (<= 600px) */
+    @media (max-width: 600px) {
+      .library-layout .toolbar {
+        gap: 8px;
+      }
+      .library-layout .search-field {
+        order: 1;
+        flex: 1 0 100%;
+        max-width: none;
+      }
+      .library-layout .filter-actions {
+        order: 2;
+        flex: 1 1 auto;
+        width: auto;
+      }
+      .library-layout #resultCount {
+        order: 3;
+        margin-left: 0;
+        height: 34px;
+        padding: 0 10px;
+      }
+      #sheet1View.library-grid .sheet-table {
+        min-width: 580px;
+        width: 100%;
+      }
+      #sheet1View .sheet-table th:nth-child(1) { width: 32px; }
+      #sheet1View .sheet-table th:nth-child(3) { width: 46px; white-space: nowrap; }
+      #sheet1View .sheet-table th:nth-child(5) { width: 36px; }
+      #sheet1View .sheet-table th:nth-child(6) { width: 116px; }
+      #sheet1View .sheet-table th:nth-child(7) { width: 160px; }
+      #sheet1View .sheet-table th:nth-child(8) { width: 190px; }
+      .add-bar-actions {
+        width: 100%;
+        margin-left: 0;
+      }
+      .add-bar-actions .btn {
+        flex: 1;
+      }
+      .pool-random-popover {
+        left: 0;
+        right: auto;
+      }
+      #flashcardView .fc-controls {
+        gap: 8px;
+      }
+      #flashcardView .fc-controls.fc-controls-study {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #flashcardView .fc-controls.fc-controls-study .fc-action-group {
+        grid-column: 1 / -1;
+        order: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      #flashcardView .fc-controls.fc-controls-study .fc-btn-prev {
+        order: 2;
+        width: 100%;
+      }
+      #flashcardView .fc-controls.fc-controls-study .fc-btn-next {
+        order: 3;
+        width: 100%;
+      }
+      #flashcardView .fc-controls.fc-controls-nav {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      #flashcardView .fc-controls.fc-controls-nav .fc-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 8px;
+      }
+      #flashcardView .fc-controls .fc-btn {
+        height: 38px;
+        min-height: 38px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1627,16 +2562,39 @@
       <span class="language-pair">EN <span>↔</span> TR</span>
       <details class="settings-menu" id="settingsMenu">
         <summary class="icon-button" aria-label="Learning settings" title="Learning settings"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></summary>
-        <div class="settings-panel"><strong>Learning settings</strong><p>Pronunciation</p><div class="settings-row"><button class="spk-toggle on" id="audioToggleBtn" onclick="sesAcKapat()" title="Audio ON: Click any word to hear pronunciation (Click to mute)">🔊</button></div><p>Mastery goal</p><div class="font-ctrl" style="padding:0 6px;gap:4px;background:#f0fdf4;border-color:#4ade80;" title="Minimum training duration from first display. Learn after the Goal ends with correct answers on 3+ different days, last 2 answers correct, and 1 final check. Reviewed every 30 days.">
-        <span style="font-size:11.5px;font-weight:800;color:#166534;">🎯 Goal:</span>
-        <input type="number" id="topMasteryCount" aria-label="Mastery goal count" min="1" max="365" value="5" style="width:42px;height:22px;border:1.5px solid #86efac;border-radius:4px;text-align:center;font-size:11.5px;font-weight:800;color:#14532d;outline:none;background:#fff;" onchange="ogrenmeHedefiDegistir(this.value, null)">
-        <select id="topMasteryUnit" aria-label="Mastery goal period" style="height:22px;border:none;background:transparent;font-size:11.5px;font-weight:800;color:#14532d;outline:none;cursor:pointer;" onchange="ogrenmeHedefiDegistir(null, this.value)">
-          <option value="gun" selected>Days</option>
-          <option value="hafta">Weeks</option>
-        </select>
-      </div><p>Words stay in training until the Goal ends. Learn with correct answers on 3+ different days, last 2 answers correct, and 1 final check after the Goal. Learned words are reviewed every 30 days.</p><p>Table font size</p><div class="font-ctrl" role="group" aria-label="Table font size" title="Table font size"><button class="font-btn" aria-label="Decrease table font size" onclick="yaziBoyutuDegistir(-1)">A−</button><span class="font-val" id="fontValLabel" aria-live="polite">13px</span><button class="font-btn" aria-label="Increase table font size" onclick="yaziBoyutuDegistir(1)">A+</button></div><hr><button class="btn" style="background:#fff7ed;border-color:#fb923c;color:#9a3412;" onclick="tumKelimeleriBilinmeyenYap(true)" title="Move all items in this collection back to Unknown status and reset streak progress">↩️ Reset All</button></div>
+        <div class="settings-panel">
+          <strong>Learning settings</strong>
+          <div class="settings-section">
+            <span class="settings-label">Pronunciation</span>
+            <button type="button" class="spk-toggle on" id="audioToggleBtn" onclick="sesAcKapat()" title="Audio ON: Click any word to hear pronunciation (Click to mute)">Audio on</button>
+          </div>
+          <div class="settings-section">
+            <span class="settings-label">Mastery goal</span>
+            <div class="font-ctrl settings-goal-ctrl" title="Minimum training duration from first display. Learn after the Goal ends with correct answers on 3+ different days, last 2 answers correct, and 1 final check. Reviewed every 30 days.">
+              <span class="settings-goal-label">Goal</span>
+              <span class="settings-goal-inputs">
+                <input type="number" id="topMasteryCount" aria-label="Mastery goal count" min="1" max="365" value="5" onchange="ogrenmeHedefiDegistir(this.value, null)">
+                <select id="topMasteryUnit" aria-label="Mastery goal period" onchange="ogrenmeHedefiDegistir(null, this.value)">
+                  <option value="gun" selected>Days</option>
+                  <option value="hafta">Weeks</option>
+                </select>
+              </span>
+            </div>
+            <p class="settings-help">Words stay in training until the Goal ends. Learn with correct answers on 3+ different days, last 2 correct, and 1 final check. Reviewed every 30 days.</p>
+          </div>
+          <div class="settings-section">
+            <span class="settings-label">Table font size</span>
+            <div class="font-ctrl settings-font-ctrl" role="group" aria-label="Table font size" title="Table font size">
+              <button type="button" class="font-btn" aria-label="Decrease table font size" onclick="yaziBoyutuDegistir(-1)">A−</button>
+              <span class="font-val" id="fontValLabel" aria-live="polite">13px</span>
+              <button type="button" class="font-btn" aria-label="Increase table font size" onclick="yaziBoyutuDegistir(1)">A+</button>
+            </div>
+          </div>
+          <hr>
+          <button type="button" class="btn settings-reset-btn" onclick="tumKelimeleriBilinmeyenYap(true)" title="Move all items in this collection back to Unknown status and reset streak progress">Reset all progress</button>
+        </div>
       </details>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="mobilMenuAcKapat()" aria-controls="leftSidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="mobilMenuAcKapat()" aria-controls="leftSidebar" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </header>
 
@@ -1646,8 +2604,8 @@
     <aside class="left-sidebar" id="leftSidebar" aria-label="Main navigation">
       <div class="sidebar-intro">YOUR WORKSPACE</div>
       <div class="sidebar-header-mobile">
-        <span>📚 Navigation & Quizzes</span>
-        <button class="btn" style="height:26px;padding:0 8px;" onclick="mobilMenuKapat()">✕ Close</button>
+        <span>Navigation &amp; Practice</span>
+        <button type="button" class="btn" style="height:28px;padding:0 10px;" onclick="mobilMenuKapat()">Close</button>
       </div>
 
       <div class="sidebar-section-switch" role="tablist" aria-label="Workspace section">
@@ -1673,12 +2631,12 @@
           <span class="side-nav-badge" id="navBadge-knownPool">-</span>
         </button>
         <button class="side-nav-btn" id="topBtn-learnedPool" onclick="sekmeDegistir('learnedPool')" title="Words learned through practice; checked periodically">
-          <span class="nav-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Learned</span>
+          <span class="nav-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>Learned</span>
           <span class="side-nav-badge" id="navBadge-learnedPool">-</span>
         </button>
         <button class="side-nav-btn" id="topBtn-stats" onclick="sekmeDegistir('stats')" title="Mistake Statistics & Error Bars">
           <span class="nav-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h17M9 15v-4m5 4V7m5 8v-5"/></svg>Statistics</span>
-          <span class="side-nav-badge" id="navBadge-stats">0</span>
+          <span class="side-nav-badge" id="navBadge-stats" title="Recorded mistakes">0</span>
         </button>
 
         <div class="sidebar-group-title practice-title">PRACTICE</div>
@@ -1707,9 +2665,13 @@
     </aside>
 
     <main class="main-content library-layout" id="mainContent" tabindex="-1">
-      <div class="page-heading"><div><h1 id="workspaceTitle">All words</h1></div><button class="btn btn-green" id="addWordToggleBtn" onclick="ekleBarAcKapat()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> <span id="addWordLabel">Add word</span></button>
-        <button type="button" class="btn btn-green library-tool-toggle" id="poolToolsButton" aria-controls="poolTools" aria-expanded="false" onclick="toggleLibraryTools(this)" hidden>Pool tools</button>
-        <button type="button" class="btn btn-green library-tool-toggle" id="statsToolsButton" aria-controls="statsTools" aria-expanded="false" onclick="toggleLibraryTools(this)" hidden>Overview</button>
+      <div class="page-heading">
+        <div><h1 id="workspaceTitle">All words</h1></div>
+        <div class="page-heading-actions">
+          <button type="button" class="btn btn-green" id="addWordToggleBtn" onclick="ekleBarAcKapat()"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addWordLabel">Add word</span></button>
+          <button type="button" class="btn btn-green library-tool-toggle" id="poolToolsButton" aria-controls="poolTools" aria-expanded="false" onclick="toggleLibraryTools(this)" hidden>Pool tools</button>
+          <button type="button" class="btn btn-green library-tool-toggle" id="statsToolsButton" aria-controls="statsTools" aria-expanded="false" onclick="toggleLibraryTools(this)" hidden>Overview</button>
+        </div>
       </div>
       <section class="workspace-panel words-panel" aria-labelledby="workspaceTitle">
         <div class="toolbar"><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="searchInput" class="inp" placeholder="Search words, meanings, or examples…" aria-label="Search vocabulary" oninput="tercihleriKaydet(); tabloyuCiz();"><kbd>/</kbd></label><div class="filter-actions"><select id="levelFilter" class="inp" aria-label="Filter by level" onchange="tercihleriKaydet(); tabloyuCiz();">
@@ -1720,7 +2682,7 @@
         <option value="B2">B2</option>
         <option value="C1">C1</option>
         <option value="C2">C2</option>
-      </select><button class="btn" id="clearFiltersBtn" onclick="clearVocabularyFilters()" hidden>Clear</button></div><span id="resultCount" aria-live="polite"></span></div>
+      </select><button type="button" class="btn" id="clearFiltersBtn" onclick="clearVocabularyFilters()" hidden>Clear</button></div><span id="resultCount" aria-live="polite"></span></div>
       <div class="add-bar" id="addBar" role="group" aria-label="Add a vocabulary word">
         <select id="inSeviye" aria-label="Word level" class="inp" onchange="tercihleriKaydet()">
           <option value="A1">A1</option>
@@ -1737,11 +2699,13 @@
           <option value="Noun">Noun</option>
           <option value="Adverb">Adverb</option>
         </select>
-        <input type="text" id="inKelime" aria-label="English word" class="inp" placeholder="Word (e.g. Reluctant)" style="width:140px;">
+        <input type="text" id="inKelime" aria-label="English word" class="inp" placeholder="Word (e.g. Reluctant)" style="width:145px;">
         <input type="text" id="inAnlam" aria-label="Turkish meaning" class="inp" placeholder="Meaning (Turkish)" style="width:180px;">
         <input type="text" id="inOrnek" aria-label="Example sentence" class="inp" placeholder="Example Sentence" style="flex:1;min-width:190px;">
-        <button class="btn btn-green" id="saveWordBtn" onclick="yeniKelimeKaydet()">Save</button>
-        <button class="btn" onclick="ekleBarAcKapat()">Close</button>
+        <div class="add-bar-actions">
+          <button type="button" class="btn btn-green" id="saveWordBtn" onclick="yeniKelimeKaydet()">Save</button>
+          <button type="button" class="btn" onclick="ekleBarAcKapat()">Close</button>
+        </div>
       </div>
 
       <div class="table-wrap library-grid" id="sheet1View" role="region" aria-labelledby="workspaceTitle" tabindex="0">
@@ -1766,24 +2730,27 @@
         </table>
         <div id="libraryEmpty" class="empty-state" hidden>
           <strong>No matching words</strong><p>Try another search or clear your filters.</p>
-          <button class="btn" onclick="clearVocabularyFilters()">Clear filters</button>
+          <button type="button" class="btn" onclick="clearVocabularyFilters()">Clear filters</button>
         </div>
       </div>
 
       <div class="library-tools" id="poolTools" hidden>
         <div class="stats-kpi-bar">
           <div class="stats-kpis">
-            <span class="stats-kpi" id="kpiHavuzTotal">📦 Total Pool: 0</span>
-            <span class="stats-kpi" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;" id="kpiHavuzWaiting">⏳ Waiting: 0</span>
-            <span class="stats-kpi ok" id="kpiHavuzTransferred">✅ Added to library: 0</span>
+            <span class="stats-kpi" id="kpiHavuzTotal">Total Pool: 0</span>
+            <span class="stats-kpi wait" id="kpiHavuzWaiting">Waiting: 0</span>
+            <span class="stats-kpi ok" id="kpiHavuzTransferred">In library: 0</span>
           </div>
           <div class="pool-actions">
-            <details><summary>Random transfer</summary><div class="pool-random">
-              <label for="havuzRandomCount">Count</label>
-              <input type="number" id="havuzRandomCount" class="inp" min="1" max="50" value="5">
-              <button class="btn" id="havuzRandomTransferBtn" onclick="havuzdanRastgeleAktar()" title="Pick N random waiting words from the pool and add them to your library">🎲 Transfer Random</button>
-            </div></details>
-            <button class="btn btn-green" id="havuzSelectedTransferBtn" onclick="havuzSecilenleriAktar()" title="Add selected items to your library">➕ Add selected (0)</button>
+            <details class="pool-random-menu" id="poolRandomMenu">
+              <summary class="btn">Random transfer ▾</summary>
+              <div class="pool-random-popover">
+                <label for="havuzRandomCount">Count</label>
+                <input type="number" id="havuzRandomCount" class="inp" min="1" max="50" value="5">
+                <button type="button" class="btn btn-green" id="havuzRandomTransferBtn" onclick="havuzdanRastgeleAktar()" title="Pick N random waiting words from the pool and add them to your library">Transfer</button>
+              </div>
+            </details>
+            <button type="button" class="btn btn-green" id="havuzSelectedTransferBtn" onclick="havuzSecilenleriAktar()" title="Add selected items to your library">+ Add selected (0)</button>
           </div>
         </div>
       </div>
@@ -1796,10 +2763,10 @@
       </section>
         <div class="stats-kpi-bar">
           <div class="stats-kpis">
-            <span class="stats-kpi" id="kpiTotalAttempts">Total Exercises: 0</span>
-            <span class="stats-kpi err" id="kpiTotalMistakes">❌ Total Mistakes: 0</span>
-            <span class="stats-kpi ok" id="kpiTotalCorrect">✅ Total Correct: 0</span>
-            <span class="stats-kpi" id="kpiAccuracy">🎯 Accuracy: -</span>
+            <span class="stats-kpi" id="kpiTotalAttempts">Attempts: 0</span>
+            <span class="stats-kpi err" id="kpiTotalMistakes">Mistakes: 0</span>
+            <span class="stats-kpi ok" id="kpiTotalCorrect">Correct: 0</span>
+            <span class="stats-kpi" id="kpiAccuracy">Accuracy: —</span>
           </div>
         </div>
       </div>
@@ -2043,12 +3010,14 @@
       if (!btn) return;
       if (SES_ACIK) {
         btn.className = "spk-toggle on";
-        btn.innerText = "🔊";
+        btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Audio on</span>';
+        btn.setAttribute("aria-pressed", "true");
         btn.title = "Audio ON: Click any word to hear pronunciation (Click to mute)";
         document.body.classList.remove("audio-muted");
       } else {
         btn.className = "spk-toggle off";
-        btn.innerText = "🔇";
+        btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="m22 9-6 6M16 9l6 6"/></svg><span>Audio off</span>';
+        btn.setAttribute("aria-pressed", "false");
         btn.title = "Audio OFF: Click to enable word pronunciation on click";
         document.body.classList.add("audio-muted");
         if (AKTIF_SES) {
@@ -2715,10 +3684,10 @@
       var elErr = document.getElementById("kpiTotalMistakes");
       var elCorr = document.getElementById("kpiTotalCorrect");
       var elAcc = document.getElementById("kpiAccuracy");
-      if (elAttempts) elAttempts.innerText = "Total Attempts: " + topDeneme + " (" + pratikYapilanKelime + "/" + keys.length + " words)";
-      if (elErr) elErr.innerText = "❌ Mistakes: " + topHata + " (" + hataliKelimeSayisi + " words)";
-      if (elCorr) elCorr.innerText = "✅ Correct: " + topDogru;
-      if (elAcc) elAcc.innerText = "🎯 Accuracy: " + basariOrani;
+      if (elAttempts) elAttempts.innerText = "Attempts: " + topDeneme + " (" + pratikYapilanKelime + "/" + keys.length + " words)";
+      if (elErr) elErr.innerText = "Mistakes: " + topHata + " (" + hataliKelimeSayisi + " words)";
+      if (elCorr) elCorr.innerText = "Correct: " + topDogru;
+      if (elAcc) elAcc.innerText = "Accuracy: " + basariOrani;
 
       var tabStatsBtn = document.getElementById("tabBtn-stats");
       if (tabStatsBtn) {
@@ -3864,10 +4833,12 @@
 
       var card = deck[FC_INDEX];
       var pct = Math.round(((FC_INDEX + 1) / deck.length) * 100);
+      var spkSvg = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
 
       box.innerHTML =
         '<div class="fc-top">' +
           '<span>Card <b>' + (FC_INDEX + 1) + ' / ' + deck.length + '</b></span>' +
+          '<span class="fc-mode-subtitle">Space to flip · ← / → to navigate</span>' +
         '</div>' +
         '<div class="fc-progress-track"><div class="fc-progress-bar" style="width:' + pct + '%;"></div></div>' +
         '<div class="fc-scene" onclick="fcCevir()">' +
@@ -3878,7 +4849,9 @@
                   '<span class="fc-lvl-badge">' + escHtml(card.seviye) + '</span>' +
                   '<span class="fc-type-badge">' + escHtml(turTemizle(card.tur)) + '</span>' +
                 '</div>' +
-                '<button class="btn" onclick="event.stopPropagation(); kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">🔊 Listen</button>' +
+                '<div class="fc-badges-right">' +
+                  '<button type="button" class="btn fc-listen-btn" onclick="event.stopPropagation(); kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">' + spkSvg + '<span>Listen</span></button>' +
+                '</div>' +
               '</div>' +
               '<div class="fc-center">' +
                 '<div class="fc-word">' + escHtml(card.kelime) + '</div>' +
@@ -3890,9 +4863,11 @@
                 '<div class="fc-badge-group">' +
                   '<span class="fc-lvl-badge">' + escHtml(card.seviye) + '</span>' +
                   '<span class="fc-type-badge">' + escHtml(turTemizle(card.tur)) + '</span>' +
-                  '<strong style="font-size:13px;color:#0f172a;margin-left:4px;">' + escHtml(card.kelime) + '</strong>' +
+                  '<strong style="font-size:13px;margin-left:4px;">' + escHtml(card.kelime) + '</strong>' +
                 '</div>' +
-                '<button class="btn" onclick="event.stopPropagation(); kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">🔊</button>' +
+                '<div class="fc-badges-right">' +
+                  '<button type="button" class="btn fc-listen-btn" onclick="event.stopPropagation(); kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">' + spkSvg + '<span>Listen</span></button>' +
+                '</div>' +
               '</div>' +
               '<div class="fc-center">' +
                 '<div class="fc-meaning">' + escHtml(card.anlam) + '</div>' +
@@ -3902,13 +4877,15 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="fc-controls">' +
-          '<button class="fc-btn" onclick="fcDegistir(-1)">← Previous</button>' +
-          '<button class="fc-btn" onclick="fcCevir()">↻ Flip</button>' +
-          '<button class="fc-btn" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c;" onclick="fcHataIsaretle(' + card.row + ')" title="Record a mistake and advance">Forgot</button>' +
-          '<button class="fc-btn" style="background:#fffbeb;border-color:#fde68a;color:#b45309;" onclick="fcSrsArtir(' + card.row + ')" title="Record one correct encounter; learning still requires the full Goal duration">Remembered</button>' +
-          '<button class="fc-btn fc-btn-known" onclick="fcBiliyorumIsaretle(' + card.row + ')">I already know</button>' +
-          '<button class="fc-btn" onclick="fcDegistir(1)">Next ▶</button>' +
+        '<div class="fc-controls fc-controls-study">' +
+          '<button type="button" class="fc-btn fc-btn-nav fc-btn-prev" onclick="fcDegistir(-1)">← Previous</button>' +
+          '<div class="fc-action-group">' +
+            '<button type="button" class="fc-btn" onclick="fcCevir()">↻ Flip</button>' +
+            '<button type="button" class="fc-btn fc-btn-danger" onclick="fcHataIsaretle(' + card.row + ')" title="Record a mistake and advance">Forgot</button>' +
+            '<button type="button" class="fc-btn fc-btn-soft" onclick="fcSrsArtir(' + card.row + ')" title="Record one correct encounter; learning still requires the full Goal duration">Remembered</button>' +
+            '<button type="button" class="fc-btn fc-btn-known" onclick="fcBiliyorumIsaretle(' + card.row + ')">I already know</button>' +
+          '</div>' +
+          '<button type="button" class="fc-btn fc-btn-nav fc-btn-next" onclick="fcDegistir(1)">Next →</button>' +
         '</div>';
       fcKelimeyiOtomatikOku(card);
     }
@@ -3919,13 +4896,15 @@
       var ayrilmis = ornekCumleyiAyir(card.ornek);
       var gizliCumle = cumledeKelimeyiGizle(ayrilmis.en, card.kelime);
       var secenekler = secenekleriUret(card, deck);
+      var spkSvg = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
 
       var btnHtml = [];
       for (var i = 0; i < secenekler.length; i++) {
         var sc = secenekler[i];
         btnHtml.push(
-          '<button class="choice-btn" onclick="clozeSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
-            (i + 1) + '. ' + escHtml(sc.kelime) +
+          '<button type="button" class="choice-btn" onclick="clozeSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
+            '<span class="choice-num">' + (i + 1) + '</span>' +
+            '<span>' + escHtml(sc.kelime) + '</span>' +
           '</button>'
         );
       }
@@ -3933,6 +4912,7 @@
       box.innerHTML =
         '<div class="fc-top">' +
           '<span>Question <b>' + (FC_INDEX + 1) + ' / ' + deck.length + '</b></span>' +
+          '<span class="fc-mode-subtitle">Complete the sentence</span>' +
         '</div>' +
         '<div class="fc-progress-track"><div class="fc-progress-bar" style="width:' + pct + '%;"></div></div>' +
         '<div class="study-box">' +
@@ -3941,24 +4921,26 @@
               '<span class="fc-lvl-badge">' + escHtml(card.seviye) + '</span>' +
               '<span class="fc-type-badge">' + escHtml(turTemizle(card.tur)) + '</span>' +
             '</div>' +
-            '<button class="btn" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')" title="Audio Hint">🔊 Audio Hint</button>' +
+            '<div class="fc-badges-right">' +
+              '<button type="button" class="btn fc-listen-btn" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')" title="Audio Hint">' + spkSvg + '<span>Audio hint</span></button>' +
+            '</div>' +
           '</div>' +
           '<div class="cloze-sentence">' + gizliCumle + '</div>' +
           '<div class="cloze-hint">' +
-            '<div>💡 <b>Meaning:</b> ' + escHtml(card.anlam) + '</div>' +
-            (ayrilmis.tr ? '<div style="margin-top:3px;color:#135c37;">🇹🇷 <i>(' + escHtml(ayrilmis.tr) + ')</i></div>' : '') +
+            '<div><b>Meaning:</b> ' + escHtml(card.anlam) + '</div>' +
+            (ayrilmis.tr ? '<div style="margin-top:3px;color:#1f5c3e;"><i>' + escHtml(ayrilmis.tr) + '</i></div>' : '') +
           '</div>' +
           '<div class="choice-grid">' + btnHtml.join("") + '</div>' +
           '<div class="type-row">' +
-            '<input type="text" id="clozeTypeInput" class="type-inp" placeholder="Or type the missing word here and press Enter..." onkeydown="if(event.key===\'Enter\') clozeYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
-            '<button class="fc-btn fc-btn-known" onclick="clozeYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">Check ↵</button>' +
+            '<input type="text" id="clozeTypeInput" class="type-inp" placeholder="Or type the missing word and press Enter..." onkeydown="if(event.key===\'Enter\') clozeYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
+            '<button type="button" class="fc-btn fc-btn-known" onclick="clozeYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">Check ↵</button>' +
           '</div>' +
           '<div id="clozeFeedbackBox" style="display:none;margin-top:12px;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
           '<div id="clozeTwinCompareArea" style="display:none;"></div>' +
         '</div>' +
-        '<div class="fc-controls">' +
-          '<button class="fc-btn" onclick="fcDegistir(-1)">← Previous</button>' +
-          '<button class="fc-btn" onclick="fcDegistir(1)">Skip →</button>' +
+        '<div class="fc-controls fc-controls-nav">' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(-1)">← Previous</button>' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(1)">Skip →</button>' +
         '</div>';
     }
 
@@ -4086,14 +5068,16 @@
       var pct = Math.round(((FC_INDEX + 1) / deck.length) * 100);
       var secenekler = secenekleriUret(card, deck);
       var enTr = window.QUIZ_YON === "en-tr";
+      var spkSvg = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
 
       var btnHtml = [];
       for (var i = 0; i < secenekler.length; i++) {
         var sc = secenekler[i];
         var secenekMetin = enTr ? sc.anlam : sc.kelime;
         btnHtml.push(
-          '<button class="choice-btn" onclick="quizSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
-            (i + 1) + '. ' + escHtml(secenekMetin) +
+          '<button type="button" class="choice-btn" onclick="quizSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
+            '<span class="choice-num">' + (i + 1) + '</span>' +
+            '<span>' + escHtml(secenekMetin) + '</span>' +
           '</button>'
         );
       }
@@ -4101,6 +5085,7 @@
       box.innerHTML =
         '<div class="fc-top">' +
           '<span>Question <b>' + (FC_INDEX + 1) + ' / ' + deck.length + '</b></span>' +
+          '<span class="fc-mode-subtitle">' + (enTr ? 'Select the Turkish meaning' : 'Find the English word') + '</span>' +
         '</div>' +
         '<div class="fc-progress-track"><div class="fc-progress-bar" style="width:' + pct + '%;"></div></div>' +
         '<div class="study-box">' +
@@ -4108,22 +5093,25 @@
             '<div class="fc-badge-group">' +
               '<span class="fc-lvl-badge">' + escHtml(card.seviye) + '</span>' +
               '<span class="fc-type-badge">' + escHtml(turTemizle(card.tur)) + '</span>' +
-              (enTr ? '<button class="btn" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">🔊 Listen</button>' : '') +
             '</div>' +
-            '<span style="font-size:11px;color:#64748b;font-weight:600;">' + (enTr ? 'Select the Turkish meaning' : 'Find the English word') + '</span>' +
+            '<div class="fc-badges-right">' +
+              (enTr
+                ? '<button type="button" class="btn fc-listen-btn" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">' + spkSvg + '<span>Listen</span></button>'
+                : '<span class="fc-mode-subtitle">TR → EN</span>') +
+            '</div>' +
           '</div>' +
           '<div class="study-question">' +
-            '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:#64748b;margin-bottom:6px;font-weight:700;">' + (enTr ? 'English Word' : 'Turkish Meaning') + '</div>' +
-            '<div class="study-prompt" style="font-size:calc(var(--fs) + 11px);font-weight:800;color:' + (enTr ? '#0f172a' : '#135c37') + ';">' + escHtml(enTr ? card.kelime : card.anlam) + '</div>' +
+            '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:#64748b;margin-bottom:6px;">' + (enTr ? 'English Word' : 'Turkish Meaning') + '</div>' +
+            '<div class="study-prompt" style="font-size:calc(var(--fs) + 11px);">' + escHtml(enTr ? card.kelime : card.anlam) + '</div>' +
           '</div>' +
           '<div class="choice-grid">' + btnHtml.join("") + '</div>' +
-          '<div id="quizFeedbackBox" style="display:none;margin-top:12px;border:2px solid #22c55e;background:#f0fdf4;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
+          '<div id="quizFeedbackBox" style="display:none;margin-top:12px;border:1px solid #86efac;background:#f0fdf4;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
           '<div id="quizTwinCompareArea" style="display:none;"></div>' +
         '</div>' +
-        '<div class="fc-controls">' +
-          '<button class="fc-btn" onclick="fcDegistir(-1)">← Previous</button>' +
-          '<button class="fc-btn" onclick="quizYonuDegistir()" aria-label="Switch translation direction">' + (enTr ? 'EN → TR' : 'TR → EN') + '</button>' +
-          '<button class="fc-btn" onclick="fcDegistir(1)">Skip →</button>' +
+        '<div class="fc-controls fc-controls-nav">' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(-1)">← Previous</button>' +
+          '<button type="button" class="fc-btn fc-btn-dir" onclick="quizYonuDegistir()" aria-label="Switch translation direction">' + (enTr ? 'EN → TR' : 'TR → EN') + '</button>' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(1)">Skip →</button>' +
         '</div>';
     }
 
@@ -4298,13 +5286,14 @@
 
       var ikizler = benzerKelimeleriBul(card, 3);
       var aileKelimeler = [card].concat(ikizler);
+      var spkSvg = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
       var ailePills = [];
       for (var a = 0; a < aileKelimeler.length; a++) {
         var ak = aileKelimeler[a];
         ailePills.push(
-          '<span class="twin-pill" onclick="kelimeOku(\'' + escJs(ak.kelime) + '\')" title="Click to hear pronunciation">' +
-            '🔊 ' + escHtml(ak.kelime) +
-          '</span>'
+          '<button type="button" class="twin-pill" onclick="kelimeOku(\'' + escJs(ak.kelime) + '\')" title="Click to hear pronunciation">' +
+            spkSvg + '<span>' + escHtml(ak.kelime) + '</span>' +
+          '</button>'
         );
       }
 
@@ -4312,11 +5301,12 @@
       for (var i = 0; i < secenekler.length; i++) {
         var sc = secenekler[i];
         var secenekMetin = enTr
-          ? (sc.anlam + (sc.tur ? " (" + turTemizle(sc.tur) + ")" : ""))
+          ? sc.anlam
           : (sc.kelime + (sc.okunus ? "  •  " + sc.okunus : ""));
         btnHtml.push(
-          '<button class="choice-btn" onclick="quizSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + (card.row || -1) + ')">' +
-            '<span>' + (i + 1) + '. ' + escHtml(secenekMetin) + '</span>' +
+          '<button type="button" class="choice-btn" onclick="quizSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + (card.row || -1) + ')">' +
+            '<span class="choice-num">' + (i + 1) + '</span>' +
+            '<span>' + escHtml(secenekMetin) + '</span>' +
           '</button>'
         );
       }
@@ -4324,44 +5314,48 @@
       box.innerHTML =
         '<div class="fc-top">' +
           '<span>Question <b>' + (FC_INDEX + 1) + ' / ' + confDeck.length + '</b></span>' +
+          '<span class="fc-mode-subtitle">Similar words discrimination</span>' +
         '</div>' +
-        '<div class="fc-progress-track"><div class="fc-progress-bar" style="width:' + pct + '%;background:#ea580c;"></div></div>' +
-        '<div class="study-box" style="border-color:#fdba74;">' +
+        '<div class="fc-progress-track"><div class="fc-progress-bar" style="width:' + pct + '%;background:#d97706;"></div></div>' +
+        '<div class="study-box" style="border-color:#efd3b5;">' +
           '<div class="fc-badges">' +
             '<div class="fc-badge-group">' +
-              '<span class="fc-lvl-badge" style="background:#ea580c;">' + escHtml(card.seviye || "B2") + '</span>' +
+              '<span class="fc-lvl-badge">' + escHtml(card.seviye || "B2") + '</span>' +
               '<span class="fc-type-badge">' + escHtml(turTemizle(card.tur)) + '</span>' +
-              (enTr ? '<button class="btn" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')">🔊 Listen</button>' : '') +
             '</div>' +
-            '<span style="font-size:11px;color:#c2410c;font-weight:700;">⚡ Confusable Words Discrimination Test</span>' +
+            '<div class="fc-badges-right">' +
+              (enTr
+                ? '<button type="button" class="btn fc-listen-btn" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')" title="Listen pronunciation">' + spkSvg + '<span>Listen</span></button>'
+                : '<span class="fc-mode-subtitle">TR → EN</span>') +
+            '</div>' +
           '</div>' +
           '<div class="twin-cluster-banner">' +
-            '<span><b>⚡ Similar Word Cluster:</b> (Click any word to compare pronunciation)</span>' +
+            '<span class="twin-cluster-label">Similar word cluster · click to compare audio</span>' +
             '<div style="display:flex;gap:5px;flex-wrap:wrap;">' + ailePills.join("") + '</div>' +
           '</div>' +
-          '<div style="text-align:center;padding:10px 6px;">' +
-            '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:#9a3412;margin-bottom:5px;font-weight:800;">' +
+          '<div class="study-question">' +
+            '<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.6px;color:#8a4b12;margin-bottom:5px;">' +
               (enTr ? 'What is the correct meaning of this English word?' : 'Which of these similar English words matches this meaning?') +
             '</div>' +
-            '<div class="study-prompt" style="font-size:calc(var(--fs) + 11px);font-weight:800;color:' + (enTr ? '#0f172a' : '#135c37') + ';">' +
+            '<div class="study-prompt" style="font-size:calc(var(--fs) + 11px);">' +
               escHtml(enTr ? card.kelime : card.anlam) +
             '</div>' +
             (!enTr && gizliCumle
-              ? '<div style="margin-top:8px;font-size:calc(var(--fs) + 1px);color:#334155;background:#fffef7;border:1px dashed #cbd5e1;padding:6px 10px;border-radius:6px;display:inline-block;">📝 <i>' + gizliCumle + '</i></div>'
+              ? '<div style="margin-top:8px;font-size:calc(var(--fs) + 1px);color:#334155;background:#fafcf8;border:1px dashed #cbd5e1;padding:6px 10px;border-radius:6px;display:inline-block;"><i>' + gizliCumle + '</i></div>'
               : '') +
           '</div>' +
           '<div class="choice-grid">' + btnHtml.join("") + '</div>' +
           '<div class="type-row">' +
             '<input type="text" id="quizTypeInput" class="type-inp" placeholder="' + (enTr ? 'Type the Turkish meaning and press Enter...' : 'Type the correct English word and press Enter...') + '" onkeydown="if(event.key===\'Enter\') quizYazKontrol(\'' + escJs(card.kelime) + '\', ' + (card.row || -1) + ')">' +
-            '<button class="fc-btn fc-btn-known" onclick="quizYazKontrol(\'' + escJs(card.kelime) + '\', ' + (card.row || -1) + ')">Check ↵</button>' +
+            '<button type="button" class="fc-btn fc-btn-known" onclick="quizYazKontrol(\'' + escJs(card.kelime) + '\', ' + (card.row || -1) + ')">Check ↵</button>' +
           '</div>' +
-          '<div id="quizFeedbackBox" style="display:none;margin-top:12px;border:2px solid #22c55e;background:#f0fdf4;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
+          '<div id="quizFeedbackBox" style="display:none;margin-top:12px;border:1px solid #86efac;background:#f0fdf4;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
           '<div id="quizTwinCompareArea" style="display:none;"></div>' +
         '</div>' +
-        '<div class="fc-controls">' +
-          '<button class="fc-btn" onclick="fcDegistir(-1)">← Previous</button>' +
-          '<button class="fc-btn" onclick="quizYonuDegistir()" aria-label="Switch translation direction">' + (enTr ? 'EN → TR' : 'TR → EN') + '</button>' +
-          '<button class="fc-btn" onclick="fcDegistir(1)">Next ▶</button>' +
+        '<div class="fc-controls fc-controls-nav">' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(-1)">← Previous</button>' +
+          '<button type="button" class="fc-btn fc-btn-dir" onclick="quizYonuDegistir()" aria-label="Switch translation direction">' + (enTr ? 'EN → TR' : 'TR → EN') + '</button>' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(1)">Skip →</button>' +
         '</div>';
     }
 
@@ -4369,13 +5363,15 @@
       var card = deck[FC_INDEX];
       var pct = Math.round(((FC_INDEX + 1) / deck.length) * 100);
       var secenekler = secenekleriUret(card, deck);
+      var spkSvg = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 
       var btnHtml = [];
       for (var i = 0; i < secenekler.length; i++) {
         var sc = secenekler[i];
         btnHtml.push(
-          '<button class="choice-btn" onclick="listenSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
-            (i + 1) + '. ' + escHtml(sc.anlam) +
+          '<button type="button" class="choice-btn" onclick="listenSecenekSec(this, \'' + escJs(sc.kelime) + '\', \'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
+            '<span class="choice-num">' + (i + 1) + '</span>' +
+            '<span>' + escHtml(sc.anlam) + '</span>' +
           '</button>'
         );
       }
@@ -4383,6 +5379,7 @@
       box.innerHTML =
         '<div class="fc-top">' +
           '<span>Question <b>' + (FC_INDEX + 1) + ' / ' + deck.length + '</b></span>' +
+          '<span class="fc-mode-subtitle">Audio-first ear training</span>' +
         '</div>' +
         '<div class="fc-progress-track"><div class="fc-progress-bar" style="width:' + pct + '%;"></div></div>' +
         '<div class="study-box">' +
@@ -4391,22 +5388,24 @@
               '<span class="fc-lvl-badge">' + escHtml(card.seviye) + '</span>' +
               '<span class="fc-type-badge">' + escHtml(turTemizle(card.tur)) + '</span>' +
             '</div>' +
-            '<span style="font-size:11px;color:#64748b;font-weight:600;">Audio-First Ear Training</span>' +
+            '<div class="fc-badges-right">' +
+              '<span class="fc-mode-subtitle">Listen &amp; identify</span>' +
+            '</div>' +
           '</div>' +
           '<div class="study-question">' +
-            '<button class="fc-btn fc-btn-known listen-play-button" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')">🔊 Play audio</button>' +
-            '<div id="listenRevealWord" style="margin-top:8px;font-size:13px;color:#64748b;font-weight:600;">Listen to the pronunciation and select its meaning or spell it below:</div>' +
+            '<button type="button" class="fc-btn fc-btn-primary listen-play-button" onclick="kelimeOku(\'' + escJs(card.kelime) + '\')">' + spkSvg + '<span>Play audio</span></button>' +
+            '<div id="listenRevealWord" style="margin-top:8px;font-size:12.5px;color:#64748b;">Listen to the pronunciation and select its meaning or spell it below:</div>' +
           '</div>' +
           '<div class="choice-grid">' + btnHtml.join("") + '</div>' +
           '<div class="type-row">' +
             '<input type="text" id="listenTypeInput" class="type-inp" placeholder="Spell the English word you heard..." onkeydown="if(event.key===\'Enter\') listenYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">' +
-            '<button class="fc-btn fc-btn-known" onclick="listenYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">Spell Check ↵</button>' +
+            '<button type="button" class="fc-btn fc-btn-known" onclick="listenYazKontrol(\'' + escJs(card.kelime) + '\', ' + card.row + ')">Spell Check ↵</button>' +
           '</div>' +
-          '<div id="listenFeedbackBox" style="display:none;margin-top:12px;border:2px solid #22c55e;background:#f0fdf4;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
+          '<div id="listenFeedbackBox" style="display:none;margin-top:12px;border:1px solid #86efac;background:#f0fdf4;" class="fc-example" onclick="ornekOku(\'' + escJs(card.ornek) + '\', this)" title="Click to listen to the example sentence"></div>' +
         '</div>' +
-        '<div class="fc-controls">' +
-          '<button class="fc-btn" onclick="fcDegistir(-1)">← Previous</button>' +
-          '<button class="fc-btn" onclick="fcDegistir(1)">Skip →</button>' +
+        '<div class="fc-controls fc-controls-nav">' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(-1)">← Previous</button>' +
+          '<button type="button" class="fc-btn fc-btn-nav" onclick="fcDegistir(1)">Skip →</button>' +
         '</div>';
     }
 
@@ -4534,9 +5533,9 @@
         if (isMatchedEn) eslesenSayisi++;
         var isSelEn = MATCH_DURUM.seciliEn === kEn;
         enHtml.push(
-          '<div class="match-item' + (isMatchedEn ? ' matched' : '') + (isSelEn ? ' selected' : '') + '" onclick="matchEnSec(\'' + escJs(kEn) + '\', \'' + escJs(wEn.kelime) + '\')">' +
+          '<button type="button" class="match-item' + (isMatchedEn ? ' matched' : '') + (isSelEn ? ' selected' : '') + '"' + (isMatchedEn ? ' disabled' : '') + ' onclick="matchEnSec(\'' + escJs(kEn) + '\', \'' + escJs(wEn.kelime) + '\')">' +
             '<span>' + escHtml(wEn.kelime) + '</span>' +
-          '</div>'
+          '</button>'
         );
       }
 
@@ -4548,28 +5547,30 @@
         var isMatchedTr = !!MATCH_DURUM.eslesenler[kTr];
         var isSelTr = MATCH_DURUM.seciliTr === kTr;
         trHtml.push(
-          '<div class="match-item' + (isMatchedTr ? ' matched' : '') + (isSelTr ? ' selected' : '') + '" id="matchTr-' + idx + '" onclick="matchTrSec(\'' + escJs(kTr) + '\', ' + idx + ')">' +
+          '<button type="button" class="match-item' + (isMatchedTr ? ' matched' : '') + (isSelTr ? ' selected' : '') + '" id="matchTr-' + idx + '"' + (isMatchedTr ? ' disabled' : '') + ' onclick="matchTrSec(\'' + escJs(kTr) + '\', ' + idx + ')">' +
             escHtml(wTr.anlam) +
-          '</div>'
+          '</button>'
         );
       }
 
       var hepsiBitti = eslesenSayisi === altListe.length;
+      var matchPct = altListe.length ? Math.round((eslesenSayisi / altListe.length) * 100) : 0;
 
       box.innerHTML =
         '<div class="fc-top">' +
           '<span>Matched <b>' + eslesenSayisi + ' / ' + altListe.length + '</b></span>' +
-          (hepsiBitti ? '' : '<button class="btn" onclick="matchYeniSet()">Skip set</button>') +
+          (hepsiBitti ? '<span class="fc-mode-subtitle">Set complete</span>' : '<button type="button" class="btn fc-listen-btn" onclick="matchYeniSet()">Skip set →</button>') +
         '</div>' +
+        '<div class="fc-progress-track"><div class="fc-progress-bar" style="width:' + matchPct + '%;"></div></div>' +
         '<div class="study-box">' +
           '<div class="match-grid">' +
             '<div class="match-col">' + enHtml.join("") + '</div>' +
             '<div class="match-col">' + trHtml.join("") + '</div>' +
           '</div>' +
           (hepsiBitti
-            ? '<div style="text-align:center;padding:10px;background:#dcfce7;border:1px solid #86efac;border-radius:8px;color:#166534;font-weight:700;">' +
-                '🎉 Great job! All ' + altListe.length + ' words matched! ' +
-                '<button class="fc-btn fc-btn-known" style="margin-left:10px;" onclick="matchYeniSet()">Next set →</button>' +
+            ? '<div class="match-complete-bar">' +
+                '<span>Great job! All ' + altListe.length + ' words matched.</span>' +
+                '<button type="button" class="fc-btn fc-btn-known" onclick="matchYeniSet()">Next set →</button>' +
               '</div>'
             : '') +
         '</div>';
@@ -4844,8 +5845,8 @@
         if (HAVUZ_SECILENLER[k]) seciliSayi++;
       }
       btn.innerText = HAVUZ_AKTARILIYOR
-        ? "⏳ Adding to library..."
-        : ("➕ Add selected (" + seciliSayi + ")");
+        ? "Adding to library..."
+        : ("+ Add selected (" + seciliSayi + ")");
       btn.disabled = HAVUZ_AKTARILIYOR || seciliSayi === 0;
       var rndBtn = document.getElementById("havuzRandomTransferBtn");
       if (rndBtn) rndBtn.disabled = HAVUZ_AKTARILIYOR;
@@ -4909,9 +5910,9 @@
       var kpiTot = document.getElementById("kpiHavuzTotal");
       var kpiWait = document.getElementById("kpiHavuzWaiting");
       var kpiDone = document.getElementById("kpiHavuzTransferred");
-      if (kpiTot) kpiTot.innerText = "📦 Total Pool: " + totalCount;
-      if (kpiWait) kpiWait.innerText = "⏳ Waiting: " + waitCount;
-      if (kpiDone) kpiDone.innerText = "✅ Added to library: " + doneCount;
+      if (kpiTot) kpiTot.innerText = "Total Pool: " + totalCount;
+      if (kpiWait) kpiWait.innerText = "Waiting: " + waitCount;
+      if (kpiDone) kpiDone.innerText = "In library: " + doneCount;
 
       var tabHavuzBtn = document.getElementById("tabBtn-sheetHavuz");
       if (tabHavuzBtn) {
@@ -4959,23 +5960,23 @@
           '<tr class="' + (x.aktarildi ? 'havuz-row-done' : '') + '">' +
             '<td class="center">' +
               (x.aktarildi
-                ? '<span style="color:#16a34a;font-weight:800;">✓</span>'
+                ? '<span style="color:#237957;font-weight:700;">✓</span>'
                 : '<input type="checkbox" class="havuz-row-cb" data-word="' + escHtml(x.kelime) + '" ' + (isChecked ? 'checked ' : '') + 'onchange="havuzKelimeSecDegistir(\'' + escJs(x.kelime) + '\', this.checked)">') +
             '</td>' +
             '<td class="col-row">' + (r + 1) + '</td>' +
             '<td class="col-lvl">' + escHtml(x.seviye) + '</td>' +
             '<td class="col-word" onclick="kelimeOku(\'' + escJs(x.kelime) + '\', this)" title="Click to hear pronunciation">' +
-              '🔊 ' + escHtml(x.kelime) +
+              escHtml(x.kelime) +
             '</td>' +
             '<td class="center">' +
               (x.aktarildi
-                ? '<span class="havuz-badge-done">✅ Transferred</span>'
-                : '<span class="havuz-badge-wait">⏳ Waiting</span>') +
+                ? '<span class="havuz-badge-done">In library</span>'
+                : '<span class="havuz-badge-wait">Waiting</span>') +
             '</td>' +
             '<td>' +
               (x.aktarildi
-                ? '<span style="font-size:11px;color:#15803d;font-weight:700;">📋 Already in library</span>'
-                : '<button class="btn btn-green" style="height:22px;font-size:11px;" ' + (HAVUZ_AKTARILIYOR ? 'disabled ' : '') + 'onclick="havuzdanTekKelimeAktar(\'' + escJs(x.kelime) + '\', \'' + escJs(x.seviye) + '\')">➕ Add to library</button>') +
+                ? '<span style="font-size:11px;color:#2f6b43;font-weight:500;">Added</span>'
+                : '<button type="button" class="btn btn-green" ' + (HAVUZ_AKTARILIYOR ? 'disabled ' : '') + 'onclick="havuzdanTekKelimeAktar(\'' + escJs(x.kelime) + '\', \'' + escJs(x.seviye) + '\')">+ Add</button>') +
             '</td>' +
           '</tr>'
         );
@@ -5573,12 +6574,19 @@
     document.addEventListener("keydown", function(event) {
       var isEditing = /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName) || event.target.isContentEditable;
       if (event.key === "/" && !isEditing && document.getElementById("mainContent").classList.contains("filterable-layout")) { event.preventDefault(); document.getElementById("searchInput").focus(); }
-      if (event.key === "Escape") { mobilMenuKapat(); document.getElementById("settingsMenu").open = false; }
+      if (event.key === "Escape") {
+        mobilMenuKapat();
+        document.getElementById("settingsMenu").open = false;
+        var poolMenu = document.getElementById("poolRandomMenu");
+        if (poolMenu) poolMenu.open = false;
+      }
     });
 
     document.addEventListener("click", function(event) {
       var settings = document.getElementById("settingsMenu");
-      if (!settings.contains(event.target)) settings.open = false;
+      if (settings && !settings.contains(event.target)) settings.open = false;
+      var poolMenu = document.getElementById("poolRandomMenu");
+      if (poolMenu && !poolMenu.contains(event.target)) poolMenu.open = false;
     });
 
     function savedValue(key, fallback) {
